@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.0.1] - Ajustes al entorno del laboratorio
+
+### Corregido
+- `99-eliminar.sh` ya no borra el grupo de recursos: elimina solo los recursos del entorno (etiqueta `environment`).
+- `05-comparar-entornos.sh` y `04-verificar-reproducibilidad.sh` filtran por etiqueta `environment`, válidos con un único grupo asignado.
+- El workflow se ejecuta en cada push (se retiró el filtro `paths`, que impedía la ejecución en el primer push).
+
 ## [1.0.0] - Tarea 1
 
 ### Añadido

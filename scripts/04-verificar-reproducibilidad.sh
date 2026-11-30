@@ -18,7 +18,8 @@ header "VERIFICACIÓN DE REPRODUCIBILIDAD"
   || { echo "ERROR: '$RESOURCE_GROUP' no existe; despliega primero con 03-desplegar.sh"; exit 1; }
 
 inventory() {
-  az resource list -g "$RESOURCE_GROUP" --query "[].id" -o tsv | tr '[:upper:]' '[:lower:]' | sort
+  az resource list -g "$RESOURCE_GROUP" --tag environment="$ENVIRONMENT" \
+    --query "[].id" -o tsv | tr '[:upper:]' '[:lower:]' | sort
 }
 
 log "a) What-if contra el estado actual"

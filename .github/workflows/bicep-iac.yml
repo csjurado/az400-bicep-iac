@@ -5,8 +5,7 @@ name: bicep-iac
 # 3) desplegar -> solo manual (workflow_dispatch) y con aprobación del environment
 on:
   push:
-    branches: [main]
-    paths: ['bicep/**', 'parameters/**', 'scripts/**', '.github/workflows/**']
+    branches: [main, 'feature/**', 'fix/**']
   pull_request:
     branches: [main]
   workflow_dispatch:

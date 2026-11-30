@@ -5,7 +5,9 @@
 #
 # Variables que se pueden sobrescribir antes de ejecutar:
 #   LOCATION          Región (por defecto eastus)
-#   RESOURCE_GROUP    Grupo de recursos (por defecto rg-az400-bicep-<entorno>)
+#   RESOURCE_GROUP    Grupo de recursos (por defecto rg-az400-bicep-<entorno>).
+#                     En el laboratorio: el grupo asignado (<RG_LAB>), compartido
+#                     por dev y test; los recursos se distinguen por nombre y etiqueta.
 #   VM_ADMIN_PASSWORD Contraseña de la VM (obligatoria para validar/desplegar)
 #   RDP_SOURCE_IP     IP/CIDR permitida para RDP (opcional, por defecto *)
 # -----------------------------------------------------------------------------
@@ -67,6 +69,10 @@ ensure_rg() {
   else
     echo "Creando grupo de recursos '$RESOURCE_GROUP' en '$LOCATION'..."
     az group create --name "$RESOURCE_GROUP" --location "$LOCATION" \
-      --tags environment="$ENVIRONMENT" managedBy=bicep -o table
+      --tags managedBy=bicep -o table || {
+        echo "ERROR: no se pudo crear '$RESOURCE_GROUP'."
+        echo "       En el laboratorio usa el grupo asignado: export RESOURCE_GROUP=<RG_LAB>"
+        exit 1
+      }
   fi
 }

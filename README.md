@@ -133,7 +133,7 @@ az400-bicep-iac/
 | `VM_ADMIN_PASSWORD` | Sí | — | Contraseña de la VM (leída por `readEnvironmentVariable`) |
 | `RDP_SOURCE_IP` | No | `*` | Restringir RDP a tu IP, p. ej. `200.x.x.x/32` |
 | `LOCATION` | No | `eastus` | Región del grupo de recursos |
-| `RESOURCE_GROUP` | No | `rg-az400-bicep-<entorno>` | Útil si el laboratorio entrega un RG ya creado |
+| `RESOURCE_GROUP` | No | `rg-az400-bicep-<entorno>` | **En el laboratorio: el grupo asignado `<RG_LAB>`.** dev y test conviven en él sin colisiones porque nombres y etiquetas incluyen el entorno |
 
 ### 4.4 Convención de nombres y etiquetas
 
@@ -160,6 +160,7 @@ git clone https://github.com/<tu-usuario>/az400-bicep-iac.git
 cd az400-bicep-iac
 chmod +x scripts/*.sh
 
+export RESOURCE_GROUP="<RG_LAB>"                    # grupo asignado por el laboratorio
 read -s -p "Password VM: " VM_ADMIN_PASSWORD && export VM_ADMIN_PASSWORD
 export RDP_SOURCE_IP="$(curl -s ifconfig.me)/32"   # opcional
 
@@ -260,4 +261,4 @@ La solución es reproducible porque:
 ./scripts/99-eliminar.sh test
 ```
 
-Pide escribir el nombre del grupo para confirmar y lo elimina con todos sus recursos.
+Elimina **solo** los recursos con la etiqueta `environment=<entorno>` (en orden de dependencias) y pide escribir el entorno para confirmar. **El grupo de recursos no se elimina**, conforme a la política del laboratorio. Ejecutarlo únicamente si las instrucciones del laboratorio lo permiten.
