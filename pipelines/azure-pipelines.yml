@@ -1,0 +1,78 @@
+# Pipeline equivalente al del laboratorio AZ-400 (Azure DevOps).
+# Requiere una service connection de Azure Resource Manager llamada
+# 'azure-subs' y una variable secreta VM_ADMIN_PASSWORD en el pipeline.
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [bicep/*, parameters/*]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  azureServiceConnection: 'azure-subs'
+  environmentName: 'dev'
+  resourceGroupName: 'rg-az400-bicep-dev'
+  location: 'eastus'
+
+stages:
+  - stage: Validar
+    jobs:
+      - job: BuildLint
+        steps:
+          - task: AzureCLI@2
+            displayName: Build + lint de Bicep
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                az bicep install
+                az bicep build --file bicep/main.bicep --outdir $(Build.ArtifactStagingDirectory)
+                az bicep lint --file bicep/main.bicep
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: arm-template
+
+  - stage: WhatIf
+    dependsOn: Validar
+    jobs:
+      - job: WhatIf
+        steps:
+          - task: AzureCLI@2
+            displayName: What-if
+            env:
+              VM_ADMIN_PASSWORD: $(VM_ADMIN_PASSWORD)
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                az group create --name $(resourceGroupName) --location $(location)
+                az deployment group what-if \
+                  --resource-group $(resourceGroupName) \
+                  --parameters parameters/$(environmentName).bicepparam
+
+  - stage: Desplegar
+    dependsOn: WhatIf
+    jobs:
+      - deployment: Deploy
+        environment: az400-$(environmentName)   # aprobaciones configurables en Azure DevOps
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: Deploy Bicep
+                  env:
+                    VM_ADMIN_PASSWORD: $(VM_ADMIN_PASSWORD)
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az deployment group create \
+                        --resource-group $(resourceGroupName) \
+                        --name az400-$(environmentName)-$(Build.BuildId) \
+                        --parameters parameters/$(environmentName).bicepparam

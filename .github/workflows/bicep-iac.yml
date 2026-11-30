@@ -1,0 +1,107 @@
+name: bicep-iac
+
+# 1) validar   -> en cada push / PR: build + lint de Bicep (no necesita Azure)
+# 2) what-if   -> si el repo tiene credenciales de Azure configuradas
+# 3) desplegar -> solo manual (workflow_dispatch) y con aprobación del environment
+on:
+  push:
+    branches: [main]
+    paths: ['bicep/**', 'parameters/**', 'scripts/**', '.github/workflows/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Entorno a desplegar
+        type: choice
+        options: [dev, test]
+        default: dev
+      deploy:
+        description: Desplegar después del what-if
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write   # login federado (OIDC) con Azure, sin secretos de larga duración
+  contents: read
+
+env:
+  TARGET_ENV: ${{ inputs.environment || 'dev' }}
+
+jobs:
+  validar:
+    name: Validar (build + lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Bicep
+        run: az bicep install && az bicep version
+
+      - name: Compilar plantilla principal
+        run: az bicep build --file bicep/main.bicep --outdir build
+
+      - name: Linter de plantilla y módulos
+        run: |
+          az bicep lint --file bicep/main.bicep
+          for m in bicep/modules/*.bicep; do az bicep lint --file "$m"; done
+
+      - name: Compilar archivos de parámetros
+        env:
+          VM_ADMIN_PASSWORD: ci-placeholder-no-se-usa-1!   # solo para compilar, no se despliega
+        run: |
+          for p in parameters/*.bicepparam; do
+            az bicep build-params --file "$p" --stdout > /dev/null
+            echo "OK: $p"
+          done
+
+      - name: Publicar ARM JSON compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm-template
+          path: build/main.json
+
+  what-if:
+    name: What-if (${{ inputs.environment || 'dev' }})
+    needs: validar
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    env:
+      VM_ADMIN_PASSWORD: ${{ secrets.VM_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Revisar cambios previstos
+        run: ./scripts/02-what-if.sh "$TARGET_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-what-if-${{ env.TARGET_ENV }}
+          path: docs/evidencias/
+
+  desplegar:
+    name: Desplegar (${{ inputs.environment }})
+    needs: what-if
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}   # configurar "required reviewers" = aprobación manual
+    env:
+      VM_ADMIN_PASSWORD: ${{ secrets.VM_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Desplegar
+        run: ./scripts/03-desplegar.sh "$TARGET_ENV" --yes
+      - name: Verificar reproducibilidad
+        run: ./scripts/04-verificar-reproducibilidad.sh "$TARGET_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-despliegue-${{ env.TARGET_ENV }}
+          path: docs/evidencias/
