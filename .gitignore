@@ -1,0 +1,19 @@
+# Artefactos de compilación de Bicep
+build/
+*.parameters.json
+
+# Secretos y configuración local (NUNCA versionar)
+.env
+*.env
+*.secrets
+local.settings.json
+
+# Evidencias JSON crudas muy pesadas (las versiones resumidas sí se versionan)
+docs/evidencias/**/raw/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
