@@ -1,0 +1,19 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [1.0.0] - Tarea 1
+
+### Añadido
+- Plantilla base `simple-windows-vm` del laboratorio AZ-400.
+- Módulo reutilizable `storage.bicep` consumido por la plantilla principal (ejercicio del laboratorio).
+- Módulos `network.bicep` y `vm.bicep`; `main.bicep` como orquestador.
+- Parámetros por entorno (`dev`, `test`) en formato `.bicepparam`, con secretos leídos de variables de entorno.
+- `bicepconfig.json` con reglas de seguridad del linter como error.
+- Scripts de validación, what-if, despliegue, verificación de reproducibilidad, comparación de entornos y limpieza, con generación automática de evidencias.
+- Workflow de GitHub Actions (validar → what-if → desplegar con aprobación) y pipeline equivalente de Azure DevOps.
+- Documentación de estructura, configuración, gestión de cambios y guía de evidencias.
+
+### Cambiado
+- Cuenta de almacenamiento de `Storage` (v1) a `StorageV2` con TLS 1.2, solo HTTPS y sin acceso público a blobs.
+- Nombres de recursos fijos del laboratorio (`MyVNET`, `myVMNic`…) reemplazados por nombres deterministas por entorno.
