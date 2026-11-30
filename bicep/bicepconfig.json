@@ -1,0 +1,22 @@
+{
+  "analyzers": {
+    "core": {
+      "enabled": true,
+      "rules": {
+        "no-hardcoded-env-urls": { "level": "error" },
+        "no-unused-params": { "level": "error" },
+        "no-unused-vars": { "level": "error" },
+        "secure-parameter-default": { "level": "error" },
+        "outputs-should-not-contain-secrets": { "level": "error" },
+        "protect-commandtoexecute-secrets": { "level": "error" },
+        "use-secure-value-for-secure-inputs": { "level": "error" },
+        "adminusername-should-not-be-literal": { "level": "error" },
+        "no-loc-expr-outside-params": { "level": "warning" },
+        "prefer-interpolation": { "level": "warning" },
+        "simplify-interpolation": { "level": "warning" },
+        "use-stable-vm-image": { "level": "warning" },
+        "use-resource-id-functions": { "level": "warning" }
+      }
+    }
+  }
+}
