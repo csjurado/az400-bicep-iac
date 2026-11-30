@@ -1,6 +1,6 @@
 // Plantilla base del laboratorio AZ-400 (simple-windows-vm).
-// VM Windows con red virtual, IP pública, NSG y cuenta de almacenamiento
-// para boot diagnostics, todo definido en un único archivo.
+// VM Windows con red virtual, IP pública y NSG. La cuenta de almacenamiento
+// para boot diagnostics se despliega con el módulo reutilizable storage.bicep.
 
 @description('Usuario administrador de la VM.')
 param adminUsername string
@@ -34,13 +34,12 @@ var virtualNetworkName = 'MyVNET'
 var networkSecurityGroupName = 'default-NSG'
 var publicIpName = 'myPublicIP'
 
-resource stg 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-  name: storageAccountName
-  location: location
-  sku: {
-    name: 'Standard_LRS'
+module storageModule 'modules/storage.bicep' = {
+  name: 'StorageDeploy'
+  params: {
+    location: location
+    storageAccountName: storageAccountName
   }
-  kind: 'Storage'
 }
 
 resource pip 'Microsoft.Network/publicIPAddresses@2023-11-01' = {
@@ -159,7 +158,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
     diagnosticsProfile: {
       bootDiagnostics: {
         enabled: true
-        storageUri: stg.properties.primaryEndpoints.blob
+        storageUri: storageModule.outputs.storageURI
       }
     }
   }
