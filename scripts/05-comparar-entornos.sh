@@ -21,11 +21,11 @@ start_log "05-comparacion-${ENV_A}-vs-${ENV_B}"
 header "COMPARACIÓN DE ENTORNOS: $ENV_A ($RG_A) vs $ENV_B ($RG_B)"
 
 list() {
-  az resource list -g "$1" --tag environment="$2" \
-    --query "sort_by([], &type)[].{Nombre:name, Tipo:type}" -o table
+  az resource list -g "$1" \
+    --query "sort_by([?tags.environment=='$2'], &type)[].{Nombre:name, Tipo:type}" -o table
 }
 types() {
-  az resource list -g "$1" --tag environment="$2" --query "[].type" -o tsv | sort
+  az resource list -g "$1" --query "[?tags.environment=='$2'].type" -o tsv | sort
 }
 
 log "Recursos de $ENV_A"

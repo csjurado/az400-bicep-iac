@@ -18,16 +18,16 @@ ORDER=(
 )
 
 echo "Recursos del entorno '$ENVIRONMENT' en '$RESOURCE_GROUP':"
-az resource list -g "$RESOURCE_GROUP" --tag environment="$ENVIRONMENT" \
-  --query "[].{Nombre:name, Tipo:type}" -o table
+az resource list -g "$RESOURCE_GROUP" \
+  --query "[?tags.environment=='${ENVIRONMENT}'].{Nombre:name, Tipo:type}" -o table
 echo
 echo "Se eliminarán SOLO estos recursos. El grupo de recursos se conserva."
 read -r -p "Escribe el nombre del entorno ($ENVIRONMENT) para confirmar: " CONFIRM
 [[ "$CONFIRM" == "$ENVIRONMENT" ]] || { echo "Cancelado."; exit 0; }
 
 for type in "${ORDER[@]}"; do
-  ids=$(az resource list -g "$RESOURCE_GROUP" --tag environment="$ENVIRONMENT" \
-        --query "[?type=='$type'].id" -o tsv)
+  ids=$(az resource list -g "$RESOURCE_GROUP" \
+        --query "[?tags.environment=='${ENVIRONMENT}' && type=='$type'].id" -o tsv)
   for id in $ids; do
     echo "Eliminando ${id##*/} ($type)..."
     az resource delete --ids "$id" -o none
@@ -35,4 +35,4 @@ for type in "${ORDER[@]}"; do
 done
 
 echo "Listo. Recursos restantes con environment=$ENVIRONMENT:"
-az resource list -g "$RESOURCE_GROUP" --tag environment="$ENVIRONMENT" --query "length(@)" -o tsv
+az resource list -g "$RESOURCE_GROUP" --query "length([?tags.environment=='${ENVIRONMENT}'])" -o tsv
