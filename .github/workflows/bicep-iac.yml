@@ -53,7 +53,8 @@ jobs:
             az bicep build-params --file "$p" --stdout > /dev/null
             echo "OK: $p"
           done
-
+      - name: Snapshot (detectar cambios de infraestructura)
+        run: bash scripts/06-snapshot.sh validate       
       - name: Publicar ARM JSON compilado
         uses: actions/upload-artifact@v4
         with:

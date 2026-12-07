@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.0] - Validación local con Bicep snapshot
+
+### Añadido
+- `scripts/snapshot.ps1` (Windows) y `scripts/06-snapshot.sh` (Linux/CI) para generar y validar snapshots sin Azure.
+- Referencias `parameters/dev.snapshot.json` y `parameters/test.snapshot.json` versionadas.
+- Paso de validación de snapshot en el workflow de CI.
+
+### Cambiado
+- Región por defecto `northcentralus`: la política de Azure for Students no permite `eastus`.
+
 ## [1.0.1] - Ajustes al entorno del laboratorio
 
 ### Corregido

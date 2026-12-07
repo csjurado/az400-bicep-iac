@@ -1,0 +1,219 @@
+{
+  "predictedResources": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400testigdhiwph3s6ye",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "staz400testigdhiwph3s6ye",
+      "apiVersion": "2023-05-01",
+      "location": "eastus",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-test",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-az400-test",
+      "apiVersion": "2023-11-01",
+      "location": "eastus",
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "securityRules": [
+          {
+            "name": "Allow-RDP-Inbound",
+            "properties": {
+              "priority": 1000,
+              "access": "Allow",
+              "direction": "Inbound",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "3389",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/virtualNetworks/vnet-az400-test",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "vnet-az400-test",
+      "apiVersion": "2023-11-01",
+      "location": "eastus",
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.20.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "snet-default",
+            "properties": {
+              "addressPrefix": "10.20.1.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-test"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-test",
+      "type": "Microsoft.Network/publicIPAddresses",
+      "name": "pip-az400-test",
+      "apiVersion": "2023-11-01",
+      "location": "eastus",
+      "sku": {
+        "name": "Standard"
+      },
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "dnsSettings": {
+          "domainNameLabel": "vmaz400test-igdhiwph3s6ye"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/networkInterfaces/nic-az400-test",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-az400-test",
+      "apiVersion": "2023-11-01",
+      "location": "eastus",
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "publicIPAddress": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-test"
+              },
+              "subnet": {
+                "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/virtualNetworks/vnet-az400-test/subnets/snet-default"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Compute/virtualMachines/vmaz400test",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vmaz400test",
+      "apiVersion": "2024-03-01",
+      "location": "eastus",
+      "tags": {
+        "environment": "test",
+        "workload": "az400",
+        "managedBy": "bicep",
+        "source": "az400-bicep-iac",
+        "owner": "Carlos Jurado",
+        "course": "AZ-400",
+        "task": "Tarea1"
+      },
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_B2s"
+        },
+        "osProfile": {
+          "computerName": "vmaz400test",
+          "adminUsername": "azureadmin",
+          "adminPassword": "[parameters('adminPassword')]"
+        },
+        "storageProfile": {
+          "imageReference": {
+            "publisher": "MicrosoftWindowsServer",
+            "offer": "WindowsServer",
+            "sku": "2022-datacenter-azure-edition",
+            "version": "latest"
+          },
+          "osDisk": {
+            "name": "osdisk-az400-test",
+            "createOption": "FromImage",
+            "deleteOption": "Delete",
+            "managedDisk": {
+              "storageAccountType": "StandardSSD_LRS"
+            }
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/networkInterfaces/nic-az400-test",
+              "properties": {
+                "deleteOption": "Delete"
+              }
+            }
+          ]
+        },
+        "diagnosticsProfile": {
+          "bootDiagnostics": {
+            "enabled": true,
+            "storageUri": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400testigdhiwph3s6ye', '2023-05-01').primaryEndpoints.blob]"
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "outputs": {
+    "hostname": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-test', '2023-11-01').dnsSettings.fqdn]",
+    "vmName": "vmaz400test",
+    "storageAccountName": "staz400testigdhiwph3s6ye",
+    "environment": "test",
+    "storageURI": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400testigdhiwph3s6ye', '2023-05-01').primaryEndpoints.blob]"
+  }
+}
