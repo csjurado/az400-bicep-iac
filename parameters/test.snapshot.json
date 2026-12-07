@@ -166,7 +166,7 @@
       },
       "properties": {
         "hardwareProfile": {
-          "vmSize": "Standard_B2s"
+          "vmSize": "Standard_B2ls_v2"
         },
         "osProfile": {
           "computerName": "vmaz400test",
@@ -210,10 +210,10 @@
   ],
   "diagnostics": [],
   "outputs": {
-    "hostname": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-test', '2023-11-01').dnsSettings.fqdn]",
-    "vmName": "vmaz400test",
     "storageAccountName": "staz400testigdhiwph3s6ye",
+    "vmName": "vmaz400test",
+    "storageURI": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400testigdhiwph3s6ye', '2023-05-01').primaryEndpoints.blob]",
     "environment": "test",
-    "storageURI": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400testigdhiwph3s6ye', '2023-05-01').primaryEndpoints.blob]"
+    "hostname": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-test', '2023-11-01').dnsSettings.fqdn]"
   }
 }
