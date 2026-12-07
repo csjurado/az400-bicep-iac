@@ -9,7 +9,7 @@ param workload = 'az400'
 param storageSku = 'Standard_LRS'
 
 param deployVm = true
-param vmSize = 'Standard_B2ls_v2'
+param vmSize = 'Standard_B2als_v2'
 param OSVersion = '2022-datacenter-azure-edition'
 param adminUsername = 'azureadmin'
 param adminPassword = readEnvironmentVariable('VM_ADMIN_PASSWORD')
