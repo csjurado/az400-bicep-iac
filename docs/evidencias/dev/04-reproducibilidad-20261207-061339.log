@@ -1,0 +1,38 @@
+################################################################
+# VERIFICACIÓN DE REPRODUCIBILIDAD
+# Fecha (UTC):  2026-12-07 06:13:40
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   6bca3bf
+################################################################
+
+==> a) What-if contra el estado actual
+Ignore: 1
+Modify: 3
+NoChange: 3
+Diferencias informadas por what-if (recurso | propiedad):
+   nic-az400-dev|kind
+   nic-az400-dev|properties.allowPort25Out
+   nic-az400-dev|properties.auxiliaryMode
+   nic-az400-dev|properties.auxiliarySku
+   nic-az400-dev|properties.disableTcpStateTracking
+   nic-az400-dev|properties.ipConfigurations
+   pip-az400-dev|properties.ddosSettings
+   pip-az400-dev|sku.tier
+   vmaz400dev|identity
+   vmaz400dev|properties.diagnosticsProfile.bootDiagnostics.storageUri
+   vmaz400dev|properties.storageProfile.osDisk.managedDisk.storageAccountType
+
+==> b) Redespliegue idempotente de la misma plantilla
+Recursos del entorno antes: 7 · después: 7
+OK: inventario idéntico tras redesplegar (sin duplicados ni pérdidas).
+
+==> c) What-if después de redesplegar
+Las mismas diferencias persisten después de aplicar el código:
+son RUIDO de what-if (propiedades calculadas por Azure), no cambios reales.
+
+==> RESUMEN
+Estado real coincide con el código:   PASS (solo ruido de what-if)
+Inventario idéntico al redesplegar:   PASS

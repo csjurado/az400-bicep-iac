@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "type": "String",
+    "value": "test"
+  },
+  "hostname": {
+    "type": "String",
+    "value": "vmaz400test-kcjcqwc36ga5y.northcentralus.cloudapp.azure.com"
+  },
+  "storageAccountName": {
+    "type": "String",
+    "value": "staz400testkcjcqwc36ga5y"
+  },
+  "storageURI": {
+    "type": "String",
+    "value": "https://staz400testkcjcqwc36ga5y.blob.core.windows.net/"
+  },
+  "vmName": {
+    "type": "String",
+    "value": "vmaz400test"
+  }
+}

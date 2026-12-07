@@ -1,0 +1,788 @@
+{
+  "changes": [
+    {
+      "after": {
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/RG-AZ400-BICEP-DEV/providers/Microsoft.Compute/disks/osdisk-az400-dev",
+        "location": "northcentralus",
+        "managedBy": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/virtualMachines/vmaz400dev",
+        "name": "osdisk-az400-dev",
+        "resourceGroup": "RG-AZ400-BICEP-DEV",
+        "sku": {
+          "name": "StandardSSD_LRS",
+          "tier": "Standard"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Compute/disks"
+      },
+      "before": {
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/RG-AZ400-BICEP-DEV/providers/Microsoft.Compute/disks/osdisk-az400-dev",
+        "location": "northcentralus",
+        "managedBy": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/virtualMachines/vmaz400dev",
+        "name": "osdisk-az400-dev",
+        "resourceGroup": "RG-AZ400-BICEP-DEV",
+        "sku": {
+          "name": "StandardSSD_LRS",
+          "tier": "Standard"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Compute/disks"
+      },
+      "changeType": "Ignore",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/RG-AZ400-BICEP-DEV/providers/Microsoft.Compute/disks/osdisk-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-03-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/virtualMachines/vmaz400dev",
+        "location": "northcentralus",
+        "name": "vmaz400dev",
+        "properties": {
+          "diagnosticsProfile": {
+            "bootDiagnostics": {
+              "enabled": true,
+              "storageUri": "[reference('/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe', '2023-05-01').primaryEndpoints.blob]"
+            }
+          },
+          "hardwareProfile": {
+            "vmSize": "Standard_B2als_v2"
+          },
+          "networkProfile": {
+            "networkInterfaces": [
+              {
+                "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkInterfaces/nic-az400-dev",
+                "properties": {
+                  "deleteOption": "Delete"
+                },
+                "resourceGroup": "rg-az400-bicep-dev"
+              }
+            ]
+          },
+          "osProfile": {
+            "adminPassword": "*******",
+            "adminUsername": "azureadmin",
+            "allowExtensionOperations": true,
+            "computerName": "vmaz400dev",
+            "windowsConfiguration": {
+              "enableAutomaticUpdates": true,
+              "enableVMAgentPlatformUpdates": true,
+              "patchSettings": {
+                "assessmentMode": "ImageDefault",
+                "patchMode": "AutomaticByOS"
+              },
+              "provisionVMAgent": true
+            }
+          },
+          "storageProfile": {
+            "diskControllerType": "SCSI",
+            "imageReference": {
+              "offer": "WindowsServer",
+              "publisher": "MicrosoftWindowsServer",
+              "sku": "2022-datacenter-azure-edition",
+              "version": "latest"
+            },
+            "osDisk": {
+              "caching": "ReadWrite",
+              "createOption": "FromImage",
+              "deleteOption": "Delete",
+              "diskSizeGB": 127,
+              "managedDisk": {
+                "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/disks/osdisk-az400-dev",
+                "resourceGroup": "rg-az400-bicep-dev"
+              },
+              "name": "osdisk-az400-dev",
+              "osType": "Windows"
+            }
+          }
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Compute/virtualMachines"
+      },
+      "before": {
+        "apiVersion": "2024-03-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/virtualMachines/vmaz400dev",
+        "identity": {
+          "type": "SystemAssigned"
+        },
+        "location": "northcentralus",
+        "name": "vmaz400dev",
+        "properties": {
+          "diagnosticsProfile": {
+            "bootDiagnostics": {
+              "enabled": true,
+              "storageUri": "https://staz400devjc4angxpz5mxe.blob.core.windows.net/"
+            }
+          },
+          "hardwareProfile": {
+            "vmSize": "Standard_B2als_v2"
+          },
+          "networkProfile": {
+            "networkInterfaces": [
+              {
+                "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkInterfaces/nic-az400-dev",
+                "properties": {
+                  "deleteOption": "Delete"
+                },
+                "resourceGroup": "rg-az400-bicep-dev"
+              }
+            ]
+          },
+          "osProfile": {
+            "adminPassword": "*******",
+            "adminUsername": "azureadmin",
+            "allowExtensionOperations": true,
+            "computerName": "vmaz400dev",
+            "windowsConfiguration": {
+              "enableAutomaticUpdates": true,
+              "enableVMAgentPlatformUpdates": true,
+              "patchSettings": {
+                "assessmentMode": "ImageDefault",
+                "patchMode": "AutomaticByOS"
+              },
+              "provisionVMAgent": true
+            }
+          },
+          "storageProfile": {
+            "diskControllerType": "SCSI",
+            "imageReference": {
+              "offer": "WindowsServer",
+              "publisher": "MicrosoftWindowsServer",
+              "sku": "2022-datacenter-azure-edition",
+              "version": "latest"
+            },
+            "osDisk": {
+              "caching": "ReadWrite",
+              "createOption": "FromImage",
+              "deleteOption": "Delete",
+              "diskSizeGB": 127,
+              "managedDisk": {
+                "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/disks/osdisk-az400-dev",
+                "resourceGroup": "rg-az400-bicep-dev"
+              },
+              "name": "osdisk-az400-dev",
+              "osType": "Windows"
+            }
+          }
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Compute/virtualMachines"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": null,
+          "before": {
+            "type": "SystemAssigned"
+          },
+          "children": null,
+          "path": "identity",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": "[reference('/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe', '2023-05-01').primaryEndpoints.blob]",
+          "before": "https://staz400devjc4angxpz5mxe.blob.core.windows.net/",
+          "children": null,
+          "path": "properties.diagnosticsProfile.bootDiagnostics.storageUri",
+          "propertyChangeType": "Modify"
+        },
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        },
+        {
+          "after": "StandardSSD_LRS",
+          "before": null,
+          "children": null,
+          "path": "properties.storageProfile.osDisk.managedDisk.storageAccountType",
+          "propertyChangeType": "NoEffect"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Compute/virtualMachines/vmaz400dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkInterfaces/nic-az400-dev",
+        "location": "northcentralus",
+        "name": "nic-az400-dev",
+        "properties": {
+          "enableIPForwarding": false,
+          "ipConfigurations": [
+            {
+              "name": "ipconfig1",
+              "properties": {
+                "privateIPAllocationMethod": "Dynamic",
+                "publicIPAddress": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                },
+                "subnet": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev/subnets/snet-default",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                }
+              }
+            }
+          ],
+          "nicType": "Standard"
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/networkInterfaces"
+      },
+      "before": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkInterfaces/nic-az400-dev",
+        "kind": "Regular",
+        "location": "northcentralus",
+        "name": "nic-az400-dev",
+        "properties": {
+          "allowPort25Out": false,
+          "auxiliaryMode": "None",
+          "auxiliarySku": "None",
+          "disableTcpStateTracking": false,
+          "enableIPForwarding": false,
+          "ipConfigurations": [
+            {
+              "name": "ipconfig1",
+              "properties": {
+                "privateIPAddress": "10.10.1.4",
+                "privateIPAddressVersion": "IPv4",
+                "privateIPAllocationMethod": "Dynamic",
+                "publicIPAddress": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                },
+                "subnet": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev/subnets/snet-default",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                }
+              }
+            }
+          ],
+          "nicType": "Standard"
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/networkInterfaces"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": null,
+          "before": "Regular",
+          "children": null,
+          "path": "kind",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": false,
+          "children": null,
+          "path": "properties.allowPort25Out",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": "None",
+          "children": null,
+          "path": "properties.auxiliaryMode",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": "None",
+          "children": null,
+          "path": "properties.auxiliarySku",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": false,
+          "children": null,
+          "path": "properties.disableTcpStateTracking",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": null,
+          "children": [
+            {
+              "after": null,
+              "before": null,
+              "children": [
+                {
+                  "after": null,
+                  "before": "10.10.1.4",
+                  "children": null,
+                  "path": "properties.privateIPAddress",
+                  "propertyChangeType": "Delete"
+                },
+                {
+                  "after": null,
+                  "before": "IPv4",
+                  "children": null,
+                  "path": "properties.privateIPAddressVersion",
+                  "propertyChangeType": "Delete"
+                }
+              ],
+              "path": "0",
+              "propertyChangeType": "Modify"
+            }
+          ],
+          "path": "properties.ipConfigurations",
+          "propertyChangeType": "Array"
+        },
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkInterfaces/nic-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+        "location": "northcentralus",
+        "name": "nsg-az400-dev",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "Allow-RDP-Inbound",
+              "properties": {
+                "access": "Allow",
+                "destinationAddressPrefix": "*",
+                "destinationPortRange": "3389",
+                "direction": "Inbound",
+                "priority": 1000,
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "*",
+                "sourcePortRange": "*"
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/networkSecurityGroups"
+      },
+      "before": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+        "location": "northcentralus",
+        "name": "nsg-az400-dev",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "Allow-RDP-Inbound",
+              "properties": {
+                "access": "Allow",
+                "destinationAddressPrefix": "*",
+                "destinationPortRange": "3389",
+                "direction": "Inbound",
+                "priority": 1000,
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "*",
+                "sourcePortRange": "*"
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/networkSecurityGroups"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+        "location": "northcentralus",
+        "name": "pip-az400-dev",
+        "properties": {
+          "dnsSettings": {
+            "domainNameLabel": "vmaz400dev-jc4angxpz5mxe"
+          },
+          "idleTimeoutInMinutes": 4,
+          "publicIPAddressVersion": "IPv4",
+          "publicIPAllocationMethod": "Static"
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard"
+        },
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/publicIPAddresses"
+      },
+      "before": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+        "location": "northcentralus",
+        "name": "pip-az400-dev",
+        "properties": {
+          "ddosSettings": {
+            "protectionMode": "VirtualNetworkInherited"
+          },
+          "dnsSettings": {
+            "domainNameLabel": "vmaz400dev-jc4angxpz5mxe"
+          },
+          "idleTimeoutInMinutes": 4,
+          "publicIPAddressVersion": "IPv4",
+          "publicIPAllocationMethod": "Static"
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard",
+          "tier": "Regional"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/publicIPAddresses"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": null,
+          "before": {
+            "protectionMode": "VirtualNetworkInherited"
+          },
+          "children": null,
+          "path": "properties.ddosSettings",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": null,
+          "before": "Regional",
+          "children": null,
+          "path": "sku.tier",
+          "propertyChangeType": "Delete"
+        },
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev",
+        "location": "northcentralus",
+        "name": "vnet-az400-dev",
+        "properties": {
+          "addressSpace": {
+            "addressPrefixes": [
+              "10.10.0.0/16"
+            ]
+          },
+          "enableDdosProtection": false,
+          "subnets": [
+            {
+              "name": "snet-default",
+              "properties": {
+                "addressPrefix": "10.10.1.0/24",
+                "networkSecurityGroup": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                },
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/virtualNetworks"
+      },
+      "before": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev",
+        "location": "northcentralus",
+        "name": "vnet-az400-dev",
+        "properties": {
+          "addressSpace": {
+            "addressPrefixes": [
+              "10.10.0.0/16"
+            ]
+          },
+          "enableDdosProtection": false,
+          "subnets": [
+            {
+              "name": "snet-default",
+              "properties": {
+                "addressPrefix": "10.10.1.0/24",
+                "networkSecurityGroup": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                },
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/virtualNetworks"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-05-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe",
+        "kind": "StorageV2",
+        "location": "northcentralus",
+        "name": "staz400devjc4angxpz5mxe",
+        "properties": {
+          "accessTier": "Hot",
+          "allowBlobPublicAccess": false,
+          "allowCrossTenantReplication": false,
+          "encryption": {
+            "keySource": "Microsoft.Storage"
+          },
+          "minimumTlsVersion": "TLS1_2",
+          "networkAcls": {
+            "bypass": "None",
+            "defaultAction": "Allow"
+          },
+          "supportsHttpsTrafficOnly": true
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard_LRS"
+        },
+        "tags": {
+          "costCenter": "DIPLOMADO",
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Storage/storageAccounts"
+      },
+      "before": {
+        "apiVersion": "2023-05-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe",
+        "kind": "StorageV2",
+        "location": "northcentralus",
+        "name": "staz400devjc4angxpz5mxe",
+        "properties": {
+          "accessTier": "Hot",
+          "allowBlobPublicAccess": false,
+          "allowCrossTenantReplication": false,
+          "encryption": {
+            "keySource": "Microsoft.Storage"
+          },
+          "minimumTlsVersion": "TLS1_2",
+          "networkAcls": {
+            "bypass": "None",
+            "defaultAction": "Allow"
+          },
+          "supportsHttpsTrafficOnly": true
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard_LRS"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Storage/storageAccounts"
+      },
+      "changeType": "Modify",
+      "delta": [
+        {
+          "after": "DIPLOMADO",
+          "before": null,
+          "children": null,
+          "path": "tags.costCenter",
+          "propertyChangeType": "Create"
+        }
+      ],
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe",
+      "symbolicName": null,
+      "unsupportedReason": null
+    }
+  ],
+  "diagnostics": null,
+  "error": null,
+  "potentialChanges": null,
+  "status": "Succeeded"
+}

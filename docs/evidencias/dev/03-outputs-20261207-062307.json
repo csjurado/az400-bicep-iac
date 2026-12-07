@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "type": "String",
+    "value": "dev"
+  },
+  "hostname": {
+    "type": "String",
+    "value": "vmaz400dev-jc4angxpz5mxe.northcentralus.cloudapp.azure.com"
+  },
+  "storageAccountName": {
+    "type": "String",
+    "value": "staz400devjc4angxpz5mxe"
+  },
+  "storageURI": {
+    "type": "String",
+    "value": "https://staz400devjc4angxpz5mxe.blob.core.windows.net/"
+  },
+  "vmName": {
+    "type": "String",
+    "value": "vmaz400dev"
+  }
+}

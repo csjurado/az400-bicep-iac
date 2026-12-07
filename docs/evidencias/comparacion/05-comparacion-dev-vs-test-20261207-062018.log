@@ -1,0 +1,35 @@
+################################################################
+# COMPARACIÓN DE ENTORNOS: dev (rg-az400-bicep-dev) vs test (rg-az400-bicep-test)
+# Fecha (UTC):  2026-12-07 06:20:19
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   6bca3bf
+################################################################
+
+==> Recursos de dev
+Nombre                   Tipo
+-----------------------  ---------------------------------------
+osdisk-az400-dev         Microsoft.Compute/disks
+vmaz400dev               Microsoft.Compute/virtualMachines
+nic-az400-dev            Microsoft.Network/networkInterfaces
+nsg-az400-dev            Microsoft.Network/networkSecurityGroups
+pip-az400-dev            Microsoft.Network/publicIPAddresses
+vnet-az400-dev           Microsoft.Network/virtualNetworks
+staz400devjc4angxpz5mxe  Microsoft.Storage/storageAccounts
+
+==> Recursos de test
+Nombre                    Tipo
+------------------------  ---------------------------------------
+osdisk-az400-test         Microsoft.Compute/disks
+vmaz400test               Microsoft.Compute/virtualMachines
+nic-az400-test            Microsoft.Network/networkInterfaces
+nsg-az400-test            Microsoft.Network/networkSecurityGroups
+pip-az400-test            Microsoft.Network/publicIPAddresses
+vnet-az400-test           Microsoft.Network/virtualNetworks
+staz400testkcjcqwc36ga5y  Microsoft.Storage/storageAccounts
+
+==> Diferencias de tipos de recurso
+OK: 7 recursos en cada entorno, mismos tipos y cantidad.
+RESULTADO: PASS

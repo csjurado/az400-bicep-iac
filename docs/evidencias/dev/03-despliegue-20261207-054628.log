@@ -1,0 +1,122 @@
+################################################################
+# DESPLIEGUE DE INFRAESTRUCTURA
+# Fecha (UTC):  2026-12-07 05:46:29
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   ea21902
+################################################################
+Grupo de recursos 'rg-az400-bicep-dev' ya existe.
+
+==> Desplegando 'az400-dev-20261207-054628' (modo incremental)
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev
+
+  + Microsoft.Network/networkSecurityGroups/nsg-az400-dev [2023-11-01]
+
+      apiVersion:       "2023-11-01"
+      id:               "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev"
+      location:         "northcentralus"
+      name:             "nsg-az400-dev"
+      properties.securityRules: [
+        0:
+
+          name:                                "Allow-RDP-Inbound"
+          properties.access:                   "Allow"
+          properties.destinationAddressPrefix: "*"
+          properties.destinationPortRange:     "3389"
+          properties.direction:                "Inbound"
+          properties.priority:                 1000
+          properties.protocol:                 "Tcp"
+          properties.sourceAddressPrefix:      "*"
+          properties.sourcePortRange:          "*"
+
+      ]
+      tags.course:      "AZ-400"
+      tags.environment: "dev"
+      tags.managedBy:   "bicep"
+      tags.owner:       "Carlos Jurado"
+      tags.source:      "az400-bicep-iac"
+      tags.task:        "Tarea1"
+      tags.workload:    "az400"
+      type:             "Microsoft.Network/networkSecurityGroups"
+
+  + Microsoft.Network/publicIPAddresses/pip-az400-dev [2023-11-01]
+
+      apiVersion:                             "2023-11-01"
+      id:                                     "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev"
+      location:                               "northcentralus"
+      name:                                   "pip-az400-dev"
+      properties.dnsSettings.domainNameLabel: "vmaz400dev-jc4angxpz5mxe"
+      properties.publicIPAllocationMethod:    "Static"
+      sku.name:                               "Standard"
+      tags.course:                            "AZ-400"
+      tags.environment:                       "dev"
+      tags.managedBy:                         "bicep"
+      tags.owner:                             "Carlos Jurado"
+      tags.source:                            "az400-bicep-iac"
+      tags.task:                              "Tarea1"
+      tags.workload:                          "az400"
+      type:                                   "Microsoft.Network/publicIPAddresses"
+
+  + Microsoft.Network/virtualNetworks/vnet-az400-dev [2023-11-01]
+
+      apiVersion:               "2023-11-01"
+      id:                       "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev"
+      location:                 "northcentralus"
+      name:                     "vnet-az400-dev"
+      properties.addressSpace.addressPrefixes: [
+        0: "10.10.0.0/16"
+      ]
+      properties.subnets: [
+        0:
+
+          name:                               "snet-default"
+          properties.addressPrefix:           "10.10.1.0/24"
+          properties.networkSecurityGroup.id: "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev"
+
+      ]
+      tags.course:              "AZ-400"
+      tags.environment:         "dev"
+      tags.managedBy:           "bicep"
+      tags.owner:               "Carlos Jurado"
+      tags.source:              "az400-bicep-iac"
+      tags.task:                "Tarea1"
+      tags.workload:            "az400"
+      type:                     "Microsoft.Network/virtualNetworks"
+
+  + Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe [2023-05-01]
+
+      apiVersion:                          "2023-05-01"
+      id:                                  "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe"
+      kind:                                "StorageV2"
+      location:                            "northcentralus"
+      name:                                "staz400devjc4angxpz5mxe"
+      properties.allowBlobPublicAccess:    false
+      properties.minimumTlsVersion:        "TLS1_2"
+      properties.supportsHttpsTrafficOnly: true
+      sku.name:                            "Standard_LRS"
+      tags.course:                         "AZ-400"
+      tags.environment:                    "dev"
+      tags.managedBy:                      "bicep"
+      tags.owner:                          "Carlos Jurado"
+      tags.source:                         "az400-bicep-iac"
+      tags.task:                           "Tarea1"
+      tags.workload:                       "az400"
+      type:                                "Microsoft.Storage/storageAccounts"
+
+Resource changes: 4 to create.
+
+Diagnostics (1): 
+/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Resources/deployments/vm-az400-dev (NestedDeploymentShortCircuited) A nested deployment got short-circuited and all its resources got skipped from validation. This is due to a nested template having a parameter that was not fully evaluated (e.g. contains a reference() function). Please see https://aka.ms/WhatIfEvalStopped for more guidance.
+
+

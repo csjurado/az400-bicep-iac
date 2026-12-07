@@ -1,0 +1,114 @@
+################################################################
+# DESPLIEGUE DE INFRAESTRUCTURA
+# Fecha (UTC):  2026-12-07 06:23:08
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   b1121a1
+################################################################
+Grupo de recursos 'rg-az400-bicep-dev' ya existe.
+
+==> Desplegando 'az400-dev-20261207-062307' (modo incremental)
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with these symbols:
+  - Delete
+  + Create
+  ~ Modify
+  * Ignore
+  x Noeffect
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/RG-AZ400-BICEP-DEV
+
+  ~ Microsoft.Compute/virtualMachines/vmaz400dev [2024-03-01]
+    - identity:
+
+        type: "SystemAssigned"
+
+    + tags.costCenter:                                                 "DIPLOMADO"
+    ~ properties.diagnosticsProfile.bootDiagnostics.storageUri:        "https://staz400devjc4angxpz5mxe.blob.core.windows.net/" => "[reference('/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe', '2023-05-01').primaryEndpoints.blob]"
+    x properties.storageProfile.osDisk.managedDisk.storageAccountType: "StandardSSD_LRS"
+
+  ~ Microsoft.Network/networkInterfaces/nic-az400-dev [2023-11-01]
+    - kind:                               "Regular"
+    - properties.allowPort25Out:          false
+    - properties.auxiliaryMode:           "None"
+    - properties.auxiliarySku:            "None"
+    - properties.disableTcpStateTracking: false
+    + tags.costCenter:                    "DIPLOMADO"
+    ~ properties.ipConfigurations: [
+      ~ 0:
+
+        - properties.privateIPAddress:        "10.10.1.4"
+        - properties.privateIPAddressVersion: "IPv4"
+
+      ]
+
+  ~ Microsoft.Network/networkSecurityGroups/nsg-az400-dev [2023-11-01]
+    + tags.costCenter: "DIPLOMADO"
+
+  ~ Microsoft.Network/publicIPAddresses/pip-az400-dev [2023-11-01]
+    - properties.ddosSettings:
+
+        protectionMode: "VirtualNetworkInherited"
+
+    - sku.tier:        "Regional"
+    + tags.costCenter: "DIPLOMADO"
+
+  ~ Microsoft.Network/virtualNetworks/vnet-az400-dev [2023-11-01]
+    + tags.costCenter: "DIPLOMADO"
+
+  ~ Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe [2023-05-01]
+    + tags.costCenter: "DIPLOMADO"
+
+  * Microsoft.Compute/disks/osdisk-az400-dev
+
+Resource changes: 6 to modify, 1 to ignore.
+
+Are you sure you want to execute the deployment? (y/n): 
+==> Estado del despliegue
+Nombre                     Estado     Duracion      Fecha
+-------------------------  ---------  ------------  --------------------------------
+az400-dev-20261207-062307  Succeeded  PT12.471714S  2026-12-07T06:23:55.730355+00:00
+
+==> Salidas (outputs) de la plantilla
+{
+  "environment": {
+    "type": "String",
+    "value": "dev"
+  },
+  "hostname": {
+    "type": "String",
+    "value": "vmaz400dev-jc4angxpz5mxe.northcentralus.cloudapp.azure.com"
+  },
+  "storageAccountName": {
+    "type": "String",
+    "value": "staz400devjc4angxpz5mxe"
+  },
+  "storageURI": {
+    "type": "String",
+    "value": "https://staz400devjc4angxpz5mxe.blob.core.windows.net/"
+  },
+  "vmName": {
+    "type": "String",
+    "value": "vmaz400dev"
+  }
+}
+
+==> Recursos presentes en el grupo
+Nombre                   Tipo                                     Region
+-----------------------  ---------------------------------------  --------------
+osdisk-az400-dev         Microsoft.Compute/disks                  northcentralus
+vmaz400dev               Microsoft.Compute/virtualMachines        northcentralus
+nic-az400-dev            Microsoft.Network/networkInterfaces      northcentralus
+nsg-az400-dev            Microsoft.Network/networkSecurityGroups  northcentralus
+pip-az400-dev            Microsoft.Network/publicIPAddresses      northcentralus
+vnet-az400-dev           Microsoft.Network/virtualNetworks        northcentralus
+staz400devjc4angxpz5mxe  Microsoft.Storage/storageAccounts        northcentralus
+
+==> RESULTADO: DESPLIEGUE COMPLETADO · log en docs/evidencias/dev/03-despliegue-20261207-062307.log

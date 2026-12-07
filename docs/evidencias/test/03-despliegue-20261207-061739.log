@@ -1,0 +1,222 @@
+################################################################
+# DESPLIEGUE DE INFRAESTRUCTURA
+# Fecha (UTC):  2026-12-07 06:17:39
+# Entorno:      test
+# Grupo:        rg-az400-bicep-test (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   6bca3bf
+################################################################
+Creando grupo de recursos 'rg-az400-bicep-test' en 'northcentralus'...
+Location        Name
+--------------  -------------------
+northcentralus  rg-az400-bicep-test
+
+==> Desplegando 'az400-test-20261207-061739' (modo incremental)
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test
+
+  + Microsoft.Compute/virtualMachines/vmaz400test [2024-03-01]
+
+      apiVersion:                                               "2024-03-01"
+      id:                                                       "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Compute/virtualMachines/vmaz400test"
+      location:                                                 "northcentralus"
+      name:                                                     "vmaz400test"
+      properties.diagnosticsProfile.bootDiagnostics.enabled:    true
+      properties.diagnosticsProfile.bootDiagnostics.storageUri: "[reference('/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Storage/storageAccounts/staz400testkcjcqwc36ga5y', '2023-05-01').primaryEndpoints.blob]"
+      properties.hardwareProfile.vmSize:                        "Standard_B2als_v2"
+      properties.networkProfile.networkInterfaces: [
+        0:
+
+          id:                      "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/networkInterfaces/nic-az400-test"
+          properties.deleteOption: "Delete"
+
+      ]
+      properties.osProfile.adminPassword:                       "*******"
+      properties.osProfile.adminUsername:                       "azureadmin"
+      properties.osProfile.computerName:                        "vmaz400test"
+      properties.storageProfile.imageReference.offer:           "WindowsServer"
+      properties.storageProfile.imageReference.publisher:       "MicrosoftWindowsServer"
+      properties.storageProfile.imageReference.sku:             "2022-datacenter-azure-edition"
+      properties.storageProfile.imageReference.version:         "latest"
+      properties.storageProfile.osDisk.createOption:            "FromImage"
+      properties.storageProfile.osDisk.deleteOption:            "Delete"
+      properties.storageProfile.osDisk.name:                    "osdisk-az400-test"
+      tags.course:                                              "AZ-400"
+      tags.environment:                                         "test"
+      tags.managedBy:                                           "bicep"
+      tags.owner:                                               "Carlos Jurado"
+      tags.source:                                              "az400-bicep-iac"
+      tags.task:                                                "Tarea1"
+      tags.workload:                                            "az400"
+      type:                                                     "Microsoft.Compute/virtualMachines"
+
+  + Microsoft.Network/networkInterfaces/nic-az400-test [2023-11-01]
+
+      apiVersion:       "2023-11-01"
+      id:               "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/networkInterfaces/nic-az400-test"
+      location:         "northcentralus"
+      name:             "nic-az400-test"
+      properties.ipConfigurations: [
+        0:
+
+          name:                                 "ipconfig1"
+          properties.privateIPAllocationMethod: "Dynamic"
+          properties.publicIPAddress.id:        "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/publicIPAddresses/pip-az400-test"
+          properties.subnet.id:                 "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/virtualNetworks/vnet-az400-test/subnets/snet-default"
+
+      ]
+      tags.course:      "AZ-400"
+      tags.environment: "test"
+      tags.managedBy:   "bicep"
+      tags.owner:       "Carlos Jurado"
+      tags.source:      "az400-bicep-iac"
+      tags.task:        "Tarea1"
+      tags.workload:    "az400"
+      type:             "Microsoft.Network/networkInterfaces"
+
+  + Microsoft.Network/networkSecurityGroups/nsg-az400-test [2023-11-01]
+
+      apiVersion:       "2023-11-01"
+      id:               "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-test"
+      location:         "northcentralus"
+      name:             "nsg-az400-test"
+      properties.securityRules: [
+        0:
+
+          name:                                "Allow-RDP-Inbound"
+          properties.access:                   "Allow"
+          properties.destinationAddressPrefix: "*"
+          properties.destinationPortRange:     "3389"
+          properties.direction:                "Inbound"
+          properties.priority:                 1000
+          properties.protocol:                 "Tcp"
+          properties.sourceAddressPrefix:      "*"
+          properties.sourcePortRange:          "*"
+
+      ]
+      tags.course:      "AZ-400"
+      tags.environment: "test"
+      tags.managedBy:   "bicep"
+      tags.owner:       "Carlos Jurado"
+      tags.source:      "az400-bicep-iac"
+      tags.task:        "Tarea1"
+      tags.workload:    "az400"
+      type:             "Microsoft.Network/networkSecurityGroups"
+
+  + Microsoft.Network/publicIPAddresses/pip-az400-test [2023-11-01]
+
+      apiVersion:                             "2023-11-01"
+      id:                                     "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/publicIPAddresses/pip-az400-test"
+      location:                               "northcentralus"
+      name:                                   "pip-az400-test"
+      properties.dnsSettings.domainNameLabel: "vmaz400test-kcjcqwc36ga5y"
+      properties.publicIPAllocationMethod:    "Static"
+      sku.name:                               "Standard"
+      tags.course:                            "AZ-400"
+      tags.environment:                       "test"
+      tags.managedBy:                         "bicep"
+      tags.owner:                             "Carlos Jurado"
+      tags.source:                            "az400-bicep-iac"
+      tags.task:                              "Tarea1"
+      tags.workload:                          "az400"
+      type:                                   "Microsoft.Network/publicIPAddresses"
+
+  + Microsoft.Network/virtualNetworks/vnet-az400-test [2023-11-01]
+
+      apiVersion:               "2023-11-01"
+      id:                       "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/virtualNetworks/vnet-az400-test"
+      location:                 "northcentralus"
+      name:                     "vnet-az400-test"
+      properties.addressSpace.addressPrefixes: [
+        0: "10.20.0.0/16"
+      ]
+      properties.subnets: [
+        0:
+
+          name:                               "snet-default"
+          properties.addressPrefix:           "10.20.1.0/24"
+          properties.networkSecurityGroup.id: "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-test"
+
+      ]
+      tags.course:              "AZ-400"
+      tags.environment:         "test"
+      tags.managedBy:           "bicep"
+      tags.owner:               "Carlos Jurado"
+      tags.source:              "az400-bicep-iac"
+      tags.task:                "Tarea1"
+      tags.workload:            "az400"
+      type:                     "Microsoft.Network/virtualNetworks"
+
+  + Microsoft.Storage/storageAccounts/staz400testkcjcqwc36ga5y [2023-05-01]
+
+      apiVersion:                          "2023-05-01"
+      id:                                  "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-test/providers/Microsoft.Storage/storageAccounts/staz400testkcjcqwc36ga5y"
+      kind:                                "StorageV2"
+      location:                            "northcentralus"
+      name:                                "staz400testkcjcqwc36ga5y"
+      properties.allowBlobPublicAccess:    false
+      properties.minimumTlsVersion:        "TLS1_2"
+      properties.supportsHttpsTrafficOnly: true
+      sku.name:                            "Standard_LRS"
+      tags.course:                         "AZ-400"
+      tags.environment:                    "test"
+      tags.managedBy:                      "bicep"
+      tags.owner:                          "Carlos Jurado"
+      tags.source:                         "az400-bicep-iac"
+      tags.task:                           "Tarea1"
+      tags.workload:                       "az400"
+      type:                                "Microsoft.Storage/storageAccounts"
+
+Resource changes: 6 to create.
+
+Are you sure you want to execute the deployment? (y/n): 
+==> Estado del despliegue
+Nombre                      Estado     Duracion        Fecha
+--------------------------  ---------  --------------  --------------------------------
+az400-test-20261207-061739  Succeeded  PT1M13.833085S  2026-12-07T06:19:32.928880+00:00
+
+==> Salidas (outputs) de la plantilla
+{
+  "environment": {
+    "type": "String",
+    "value": "test"
+  },
+  "hostname": {
+    "type": "String",
+    "value": "vmaz400test-kcjcqwc36ga5y.northcentralus.cloudapp.azure.com"
+  },
+  "storageAccountName": {
+    "type": "String",
+    "value": "staz400testkcjcqwc36ga5y"
+  },
+  "storageURI": {
+    "type": "String",
+    "value": "https://staz400testkcjcqwc36ga5y.blob.core.windows.net/"
+  },
+  "vmName": {
+    "type": "String",
+    "value": "vmaz400test"
+  }
+}
+
+==> Recursos presentes en el grupo
+Nombre                    Tipo                                     Region
+------------------------  ---------------------------------------  --------------
+osdisk-az400-test         Microsoft.Compute/disks                  northcentralus
+vmaz400test               Microsoft.Compute/virtualMachines        northcentralus
+nic-az400-test            Microsoft.Network/networkInterfaces      northcentralus
+nsg-az400-test            Microsoft.Network/networkSecurityGroups  northcentralus
+pip-az400-test            Microsoft.Network/publicIPAddresses      northcentralus
+vnet-az400-test           Microsoft.Network/virtualNetworks        northcentralus
+staz400testkcjcqwc36ga5y  Microsoft.Storage/storageAccounts        northcentralus
+
+==> RESULTADO: DESPLIEGUE COMPLETADO · log en docs/evidencias/test/03-despliegue-20261207-061739.log

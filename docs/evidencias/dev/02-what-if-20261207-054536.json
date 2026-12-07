@@ -1,0 +1,182 @@
+{
+  "changes": [
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+        "location": "northcentralus",
+        "name": "nsg-az400-dev",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "Allow-RDP-Inbound",
+              "properties": {
+                "access": "Allow",
+                "destinationAddressPrefix": "*",
+                "destinationPortRange": "3389",
+                "direction": "Inbound",
+                "priority": 1000,
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "*",
+                "sourcePortRange": "*"
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/networkSecurityGroups"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+        "location": "northcentralus",
+        "name": "pip-az400-dev",
+        "properties": {
+          "dnsSettings": {
+            "domainNameLabel": "vmaz400dev-jc4angxpz5mxe"
+          },
+          "publicIPAllocationMethod": "Static"
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/publicIPAddresses"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev",
+        "location": "northcentralus",
+        "name": "vnet-az400-dev",
+        "properties": {
+          "addressSpace": {
+            "addressPrefixes": [
+              "10.10.0.0/16"
+            ]
+          },
+          "subnets": [
+            {
+              "name": "snet-default",
+              "properties": {
+                "addressPrefix": "10.10.1.0/24",
+                "networkSecurityGroup": {
+                  "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-az400-dev",
+                  "resourceGroup": "rg-az400-bicep-dev"
+                }
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Network/virtualNetworks"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Network/virtualNetworks/vnet-az400-dev",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-05-01",
+        "id": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe",
+        "kind": "StorageV2",
+        "location": "northcentralus",
+        "name": "staz400devjc4angxpz5mxe",
+        "properties": {
+          "allowBlobPublicAccess": false,
+          "minimumTlsVersion": "TLS1_2",
+          "supportsHttpsTrafficOnly": true
+        },
+        "resourceGroup": "rg-az400-bicep-dev",
+        "sku": {
+          "name": "Standard_LRS"
+        },
+        "tags": {
+          "course": "AZ-400",
+          "environment": "dev",
+          "managedBy": "bicep",
+          "owner": "Carlos Jurado",
+          "source": "az400-bicep-iac",
+          "task": "Tarea1",
+          "workload": "az400"
+        },
+        "type": "Microsoft.Storage/storageAccounts"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Storage/storageAccounts/staz400devjc4angxpz5mxe",
+      "symbolicName": null,
+      "unsupportedReason": null
+    }
+  ],
+  "diagnostics": [
+    {
+      "additionalInfo": null,
+      "code": "NestedDeploymentShortCircuited",
+      "level": "Warning",
+      "message": "A nested deployment got short-circuited and all its resources got skipped from validation. This is due to a nested template having a parameter that was not fully evaluated (e.g. contains a reference() function). Please see https://aka.ms/WhatIfEvalStopped for more guidance.",
+      "target": "/subscriptions/4370f6ef-7409-49ba-8d28-1edd68bb854d/resourceGroups/rg-az400-bicep-dev/providers/Microsoft.Resources/deployments/vm-az400-dev"
+    }
+  ],
+  "error": null,
+  "potentialChanges": null,
+  "status": "Succeeded"
+}

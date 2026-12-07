@@ -1,0 +1,23 @@
+################################################################
+# VERIFICACIÓN DE REPRODUCIBILIDAD
+# Fecha (UTC):  2026-12-07 06:11:07
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   582cd46
+################################################################
+
+==> a) What-if contra el estado actual
+Ignore: 1
+Modify: 3
+NoChange: 3
+ATENCIÓN: 3 recurso(s) con diferencias:
+   [Modify] vmaz400dev  props: identity, properties.diagnosticsProfile.bootDiagnostics.storageUri, properties.storageProfile.osDisk.managedDisk.storageAccountType
+   [Modify] nic-az400-dev  props: kind, properties.allowPort25Out, properties.auxiliaryMode, properties.auxiliarySku, properties.disableTcpStateTracking, properties.ipConfigurations
+   [Modify] pip-az400-dev  props: properties.ddosSettings, sku.tier
+   (Algunas propiedades calculadas por Azure pueden aparecer como 'ruido' de what-if.
+    Revisa si son cambios reales o propiedades de solo lectura.)
+
+==> b) Redespliegue idempotente
+ERROR: you cannot use '--tag' with '--resource-group'(If the default value for resource group is set, please use 'az configure --defaults group=""' command to clear it first)

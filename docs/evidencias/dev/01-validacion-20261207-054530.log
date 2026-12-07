@@ -1,0 +1,13 @@
+################################################################
+# VALIDACIÓN DE LA PLANTILLA
+# Fecha (UTC):  2026-12-07 05:45:31
+# Entorno:      dev
+# Grupo:        rg-az400-bicep-dev (northcentralus)
+# Suscripción:  Azure for Students
+# Usuario:      carlos.jurado.bazan@udla.edu.ec
+# Commit Git:   ea21902
+################################################################
+
+==> 1/5 Versiones de herramientas
+azure-cli 2.91.0
+ERROR: Bicep CLI not found. Install it now by running "az bicep install".
