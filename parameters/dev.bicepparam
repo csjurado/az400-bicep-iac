@@ -23,4 +23,5 @@ param tags = {
   owner: 'Carlos Jurado'
   course: 'AZ-400'
   task: 'Tarea1'
+  costCenter: 'DIPLOMADO'
 }

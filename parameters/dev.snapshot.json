@@ -17,7 +17,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "minimumTlsVersion": "TLS1_2",
@@ -38,7 +39,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "securityRules": [
@@ -71,7 +73,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "addressSpace": {
@@ -108,7 +111,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "publicIPAllocationMethod": "Static",
@@ -130,7 +134,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "ipConfigurations": [
@@ -162,7 +167,8 @@
         "source": "az400-bicep-iac",
         "owner": "Carlos Jurado",
         "course": "AZ-400",
-        "task": "Tarea1"
+        "task": "Tarea1",
+        "costCenter": "DIPLOMADO"
       },
       "properties": {
         "hardwareProfile": {
@@ -211,9 +217,9 @@
   "diagnostics": [],
   "outputs": {
     "storageAccountName": "staz400devigdhiwph3s6ye",
+    "environment": "dev",
     "storageURI": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Storage/storageAccounts/staz400devigdhiwph3s6ye', '2023-05-01').primaryEndpoints.blob]",
     "hostname": "[reference('/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-az400-snapshot/providers/Microsoft.Network/publicIPAddresses/pip-az400-dev', '2023-11-01').dnsSettings.fqdn]",
-    "vmName": "vmaz400dev",
-    "environment": "dev"
+    "vmName": "vmaz400dev"
   }
 }
