@@ -4,7 +4,7 @@
 # Uso interno:  source "$(dirname "$0")/common.sh" <entorno>
 #
 # Variables que se pueden sobrescribir antes de ejecutar:
-#   LOCATION          Región (por defecto eastus)
+#   LOCATION          Región (por defecto northcentralus; eastus no está permitida en Azure for Students)
 #   RESOURCE_GROUP    Grupo de recursos (por defecto rg-az400-bicep-<entorno>).
 #                     En el laboratorio: el grupo asignado (<RG_LAB>), compartido
 #                     por dev y test; los recursos se distinguen por nombre y etiqueta.
@@ -23,7 +23,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck disable=SC2034  # usada por los scripts que hacen source
 TEMPLATE_FILE="$REPO_ROOT/bicep/main.bicep"
 PARAMS_FILE="$REPO_ROOT/parameters/${ENVIRONMENT}.bicepparam"
-LOCATION="${LOCATION:-eastus}"
+LOCATION="${LOCATION:-northcentralus}"   # región permitida por la política de Azure for Students
 RESOURCE_GROUP="${RESOURCE_GROUP:-rg-az400-bicep-${ENVIRONMENT}}"
 TS="$(date +%Y%m%d-%H%M%S)"
 EVIDENCE_DIR="$REPO_ROOT/docs/evidencias/${ENVIRONMENT}"

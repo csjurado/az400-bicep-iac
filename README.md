@@ -75,7 +75,8 @@ az400-bicep-iac/
 │       └── vm.bicep            # NIC y VM Windows con boot diagnostics
 ├── parameters/
 │   ├── dev.bicepparam          # Configuración del entorno dev
-│   └── test.bicepparam         # Configuración del entorno test (misma plantilla)
+│   ├── test.bicepparam         # Configuración del entorno test (misma plantilla)
+│   └── *.snapshot.json         # Referencias de bicep snapshot (versionadas)
 ├── scripts/
 │   ├── common.sh               # Variables comunes y registro de evidencias
 │   ├── 01-validar.sh           # build + lint + build-params + validate en ARM
@@ -83,6 +84,8 @@ az400-bicep-iac/
 │   ├── 03-desplegar.sh         # Despliegue con confirmación what-if
 │   ├── 04-verificar-reproducibilidad.sh  # What-if post despliegue + redespliegue
 │   ├── 05-comparar-entornos.sh # Compara dev vs test
+│   ├── 06-snapshot.sh          # Snapshot local (Linux/CI)
+│   ├── snapshot.ps1            # Snapshot local (Windows)
 │   └── 99-eliminar.sh          # Limpieza con confirmación
 ├── .github/workflows/
 │   └── bicep-iac.yml           # CI/CD: validar → what-if → desplegar (aprobación)
@@ -132,8 +135,8 @@ az400-bicep-iac/
 |---|---|---|---|
 | `VM_ADMIN_PASSWORD` | Sí | — | Contraseña de la VM (leída por `readEnvironmentVariable`) |
 | `RDP_SOURCE_IP` | No | `*` | Restringir RDP a tu IP, p. ej. `200.x.x.x/32` |
-| `LOCATION` | No | `eastus` | Región del grupo de recursos |
-| `RESOURCE_GROUP` | No | `rg-az400-bicep-<entorno>` | **En el laboratorio: el grupo asignado `<RG_LAB>`.** dev y test conviven en él sin colisiones porque nombres y etiquetas incluyen el entorno |
+| `LOCATION` | No | `northcentralus` | Región del grupo de recursos. La suscripción *Azure for Students* solo permite `northcentralus`, `canadacentral`, `spaincentral`, `belgiumcentral` y `chilecentral` (política *Allowed resource deployment regions*) |
+| `RESOURCE_GROUP` | No | `rg-az400-bicep-<entorno>` | Con suscripción propia se crea un grupo por entorno. En un laboratorio con grupo asignado, usar ese grupo (`<RG_LAB>`): dev y test conviven sin colisiones porque nombres y etiquetas incluyen el entorno |
 
 ### 4.4 Convención de nombres y etiquetas
 
@@ -160,7 +163,7 @@ git clone https://github.com/<tu-usuario>/az400-bicep-iac.git
 cd az400-bicep-iac
 chmod +x scripts/*.sh
 
-export RESOURCE_GROUP="<RG_LAB>"                    # grupo asignado por el laboratorio
+export LOCATION=northcentralus                      # región permitida en Azure for Students
 read -s -p "Password VM: " VM_ADMIN_PASSWORD && export VM_ADMIN_PASSWORD
 export RDP_SOURCE_IP="$(curl -s ifconfig.me)/32"   # opcional
 
@@ -233,6 +236,30 @@ La guía completa (qué capturar, con qué comando y dónde guardarlo) está en 
 | E08 | Cambio controlado revisado con what-if | `capturas/E08-cambio-what-if.png` |
 | E09 | Workflow de GitHub Actions en verde | `capturas/E09-github-actions.png` |
 | E10 | Historial Git y etiqueta de entrega | `capturas/E10-git-log.png` |
+| E11 | Snapshot local: refactor sin cambios y cambio real detectado | `capturas/E11a-snapshot-refactor.png` · `capturas/E11b-snapshot-cambio.png` |
+
+## 7.1 Validación local con Bicep snapshot (sin Azure)
+
+`bicep snapshot` genera una "fotografía" de la infraestructura prevista a partir de la plantilla y de cada archivo de parámetros, y la guarda en `parameters/<entorno>.snapshot.json`, que sí se versiona. Después, cualquier cambio de código se compara con esa referencia **antes** de hacer commit o desplegar:
+
+| Situación | Resultado de `validate` | Decisión |
+|---|---|---|
+| Refactor (renombrar variables, extraer módulos) | Sin diferencias | Continuar: la infraestructura es equivalente |
+| Cambio real (p. ej. `Standard_LRS` → `Standard_GRS`) | Muestra la diferencia (`~ sku.name`) | Revisar impacto y costo. Si se aprueba, regenerar la referencia con `overwrite`; si no, revertir |
+| Diferencia que nadie solicitó | Muestra la diferencia | Investigar antes de aplicar |
+
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .\scripts\snapshot.ps1 -Modo overwrite   # referencia base
+powershell -ExecutionPolicy Bypass -File .\scripts\snapshot.ps1 -Modo validate    # comparar
+```
+```bash
+# Linux / Cloud Shell / CI
+bash scripts/06-snapshot.sh overwrite
+bash scripts/06-snapshot.sh validate
+```
+
+Usa un contexto ficticio y fijo (suscripción `00000000-…`, grupo `rg-az400-snapshot`, `eastus`) para que el resultado sea determinista. La contraseña no aparece en el snapshot. El snapshot **no** es una copia de seguridad ni consulta el estado real de Azure: para eso está *what-if*. La referencia nunca se sobrescribe automáticamente, solo cuando un cambio se aprueba.
 
 ## 8. Reproducibilidad
 
